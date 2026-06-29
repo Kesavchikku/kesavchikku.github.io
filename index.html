@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Portfolio – [TEST]</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0A0F2C;
+    --navy-mid: #131B45;
+    --electric: #3B82F6;
+    --electric-light: #60A5FA;
+    --accent: #06B6D4;
+    --white: #F8FAFF;
+    --muted: #94A3B8;
+    --card-bg: #111827;
+    --card-border: rgba(59,130,246,0.18);
+    --radius: 12px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,15,44,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(59,130,246,0.12);
+    padding: 14px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--electric); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 32px 60px;
+    max-width: 860px; margin: 0 auto;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.3);
+    color: var(--electric-light); font-size: 13px; font-weight: 500;
+    padding: 6px 16px; border-radius: 100px; margin-bottom: 28px;
+  }
+  .hero-badge::before { content: "●"; font-size: 8px; color: var(--accent); }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 62px);
+    font-weight: 800; line-height: 1.08;
+    letter-spacing: -2px;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  h1 em { color: var(--electric); font-style: normal; }
+  .hero-sub {
+    font-size: 17px; color: var(--muted); max-width: 540px;
+    margin: 0 auto 36px; line-height: 1.7;
+  }
+  .hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--electric); color: #fff; font-weight: 600; font-size: 15px;
+    padding: 13px 28px; border-radius: 8px; text-decoration: none;
+    border: none; cursor: pointer; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #2563EB; transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--white); font-weight: 500; font-size: 15px;
+    padding: 13px 28px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18);
+    text-decoration: none; cursor: pointer; transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--electric); background: rgba(59,130,246,0.08); }
+
+  /* ── STATS ── */
+  .stats {
+    display: flex; justify-content: center;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    max-width: 700px; margin: 0 auto 80px; padding: 0 32px;
+  }
+  .stat { flex: 1; text-align: center; padding: 28px 16px; position: relative; }
+  .stat:not(:last-child)::after {
+    content: ''; position: absolute; right: 0; top: 20%; height: 60%;
+    width: 1px; background: rgba(255,255,255,0.08);
+  }
+  .stat-n { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--electric-light); }
+  .stat-l { font-size: 12px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+  /* ── SECTIONS ── */
+  section { max-width: 860px; margin: 0 auto; padding: 0 32px 80px; }
+  .section-label {
+    font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--electric); margin-bottom: 12px;
+  }
+  h2 { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 32px; }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .skill-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: var(--radius); padding: 20px;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .skill-card:hover { border-color: var(--electric); transform: translateY(-2px); }
+  .skill-icon { font-size: 26px; margin-bottom: 10px; }
+  .skill-title { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .skill-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ── SOCIAL HUB ── */
+  .social-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .social-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: var(--radius); padding: 18px 20px;
+    display: flex; align-items: center; gap: 16px;
+    text-decoration: none; color: var(--white);
+    transition: border-color 0.2s, background 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .social-card::after {
+    content: '→'; position: absolute; right: 18px; font-size: 16px;
+    color: var(--muted); transition: color 0.2s, right 0.2s;
+  }
+  .social-card:hover { border-color: var(--electric); background: rgba(59,130,246,0.06); }
+  .social-card:hover::after { color: var(--electric); right: 14px; }
+  .social-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .social-name { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+  .social-handle { font-size: 12px; color: var(--muted); }
+
+  /* ── LEAD FORM ── */
+  .form-card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 36px;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-group.full { grid-column: 1 / -1; }
+  label { font-size: 13px; font-weight: 500; color: var(--muted); }
+  input, select, textarea {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; color: var(--white); font-family: 'Inter', sans-serif;
+    font-size: 14px; padding: 11px 14px; outline: none;
+    transition: border-color 0.2s;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(148,163,184,0.5); }
+  input:focus, select:focus, textarea:focus { border-color: var(--electric); }
+  select option { background: #1e293b; }
+  textarea { resize: vertical; min-height: 90px; }
+  .form-submit {
+    width: 100%; margin-top: 6px;
+    background: var(--electric); color: #fff; font-weight: 600; font-size: 15px;
+    padding: 14px; border-radius: 8px; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .form-submit:hover { background: #2563EB; transform: translateY(-1px); }
+  .success-msg {
+    display: none; text-align: center; padding: 28px;
+    color: var(--accent); font-size: 16px; font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    text-align: center; padding: 32px;
+    font-size: 13px; color: var(--muted);
+  }
+  footer strong { color: var(--electric-light); }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--electric-light); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 13px; }
+    .hero { padding: 60px 20px 40px; }
+    section { padding: 0 20px 60px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .stats { padding: 0 20px; }
+    .form-card { padding: 24px 20px; }
+    h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-logo">[Your<span>.</span>Name]</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#connect">Connect</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-badge">Open to opportunities · Sales &amp; Business Development</div>
+  <h1>I turn<br><em>cold leads</em> into<br>loyal clients.</h1>
+  <p class="hero-sub">
+    Aspiring sales professional with a passion for building relationships,
+    solving problems, and delivering measurable results for any organisation.
+  </p>
+  <div class="hero-ctas">
+    <a href="#contact" class="btn-primary">Get in touch</a>
+    <a href="#connect" class="btn-secondary">My channels →</a>
+  </div>
+</div>
+
+<!-- ── STATS ── -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-n">50+</div>
+    <div class="stat-l">Leads sourced</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n">3</div>
+    <div class="stat-l">Channels active</div>
+  </div>
+  <div class="stat">
+    <div class="stat-n">100%</div>
+    <div class="stat-l">Follow-through</div>
+  </div>
+</div>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <p class="section-label">What I bring</p>
+  <h2>Sales skillset</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🎯</div>
+      <div class="skill-title">Lead Generation</div>
+      <div class="skill-desc">Identifying prospects via LinkedIn, cold outreach, and inbound funnels.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💬</div>
+      <div class="skill-title">Consultative Selling</div>
+      <div class="skill-desc">Listening first, then matching solutions to real customer pain points.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-title">CRM &amp; Pipeline</div>
+      <div class="skill-desc">Comfortable tracking deals and managing follow-ups in tools like HubSpot.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📞</div>
+      <div class="skill-title">Cold Outreach</div>
+      <div class="skill-desc">Crafting personalised messages that get replies — calls, email, and DMs.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-title">Relationship Building</div>
+      <div class="skill-desc">Staying in touch beyond the sale to create advocates and referrals.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📈</div>
+      <div class="skill-title">Social Selling</div>
+      <div class="skill-desc">Using LinkedIn and online communities to build visibility and trust.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOCIAL HUB ── -->
+<section id="connect">
+  <p class="section-label">Find me online</p>
+  <h2>Social channels</h2>
+  <div class="social-hub">
+
+    <a class="social-card" href="https://linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">
+      <div class="social-icon" style="background:rgba(10,102,194,0.12);">💼</div>
+      <div>
+        <div class="social-name">LinkedIn</div>
+        <div class="social-handle">linkedin.com/in/your-profile</div>
+      </div>
+    </a>
+
+    <a class="social-card" href="https://twitter.com/YOUR-HANDLE" target="_blank" rel="noopener">
+      <div class="social-icon" style="background:rgba(29,161,242,0.1);">🐦</div>
+      <div>
+        <div class="social-name">X / Twitter</div>
+        <div class="social-handle">@yourhandle</div>
+      </div>
+    </a>
+
+    <a class="social-card" href="https://wa.me/YOUR-PHONE-NUMBER" target="_blank" rel="noopener">
+      <div class="social-icon" style="background:rgba(37,211,102,0.1);">💬</div>
+      <div>
+        <div class="social-name">WhatsApp</div>
+        <div class="social-handle">Chat with me directly</div>
+      </div>
+    </a>
+
+    <a class="social-card" href="mailto:your@email.com">
+      <div class="social-icon" style="background:rgba(59,130,246,0.1);">✉️</div>
+      <div>
+        <div class="social-name">Email</div>
+        <div class="social-handle">your@email.com</div>
+      </div>
+    </a>
+
+    <a class="social-card" href="https://instagram.com/YOUR-HANDLE" target="_blank" rel="noopener">
+      <div class="social-icon" style="background:rgba(225,48,108,0.1);">📸</div>
+      <div>
+        <div class="social-name">Instagram</div>
+        <div class="social-handle">@yourhandle</div>
+      </div>
+    </a>
+
+    <a class="social-card" href="https://calendly.com/YOUR-LINK" target="_blank" rel="noopener">
+      <div class="social-icon" style="background:rgba(0,162,255,0.1);">📅</div>
+      <div>
+        <div class="social-name">Book a call</div>
+        <div class="social-handle">Calendly — 15 min intro</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ── CONTACT FORM ── -->
+<section id="contact">
+  <p class="section-label">Lead capture</p>
+  <h2>Reach out or refer a lead</h2>
+  <div class="form-card">
+    <div id="form-wrap">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fname">First name</label>
+          <input id="fname" type="text" placeholder="Priya" />
+        </div>
+        <div class="form-group">
+          <label for="lname">Last name</label>
+          <input id="lname" type="text" placeholder="Sharma" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input id="email" type="email" placeholder="priya@company.com" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone (optional)</label>
+          <input id="phone" type="tel" placeholder="+91 98765 43210" />
+        </div>
+        <div class="form-group">
+          <label for="intent">I am a…</label>
+          <select id="intent">
+            <option value="">Select one</option>
+            <option>Recruiter / HR professional</option>
+            <option>Potential employer</option>
+            <option>Business owner looking for sales help</option>
+            <option>Fellow sales professional</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="company">Company / Organisation</label>
+          <input id="company" type="text" placeholder="Acme Corp" />
+        </div>
+        <div class="form-group full">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell me what you're looking for, or how I can help your team…"></textarea>
+        </div>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Send message</button>
+    </div>
+    <div class="success-msg" id="success-msg">
+      ✅ Got it! I'll get back to you within 24 hours.
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>Built by <strong>[Your Name]</strong> · Sales &amp; Business Development Professional</p>
+  <p style="margin-top:8px;">
+    <a href="#skills">Skills</a> &nbsp;·&nbsp;
+    <a href="#connect">Connect</a> &nbsp;·&nbsp;
+    <a href="#contact">Contact</a>
+  </p>
+</footer>
+
+<script>
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!name || !email) {
+      alert('Please fill in at least your name and email.');
+      return;
+    }
+    document.getElementById('form-wrap').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
